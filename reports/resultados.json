@@ -1,0 +1,157 @@
+{
+  "eda": {
+    "nulos": {
+      "person_emp_length": 895,
+      "loan_int_rate": 3116
+    },
+    "duplicados": 165,
+    "balanceamento": {
+      "0": 0.7818,
+      "1": 0.2182
+    },
+    "inadimplencia_por_grade": {
+      "A": 0.1,
+      "B": 0.163,
+      "C": 0.207,
+      "D": 0.59,
+      "E": 0.644,
+      "F": 0.705,
+      "G": 0.984
+    }
+  },
+  "limpeza": {
+    "linhas_iniciais": 32581,
+    "duplicados_removidos": 165,
+    "impossiveis_removidos": 7,
+    "linhas_finais": 32409
+  },
+  "tabela": [
+    {
+      "familia": "LogisticRegression",
+      "hiperparametro": "C=0.001",
+      "cv_auc_treino": 0.8518,
+      "treino_f1": 0.602,
+      "teste_f1": 0.6067,
+      "treino_recall": 0.7889,
+      "teste_recall": 0.7948,
+      "treino_auc": 0.8542,
+      "teste_auc": 0.856,
+      "gap_auc": -0.0018
+    },
+    {
+      "familia": "LogisticRegression",
+      "hiperparametro": "C=0.01",
+      "cv_auc_treino": 0.8645,
+      "treino_f1": 0.6248,
+      "teste_f1": 0.6244,
+      "treino_recall": 0.7942,
+      "teste_recall": 0.7983,
+      "treino_auc": 0.8659,
+      "teste_auc": 0.8664,
+      "gap_auc": -0.0006
+    },
+    {
+      "familia": "LogisticRegression",
+      "hiperparametro": "C=0.1",
+      "cv_auc_treino": 0.8694,
+      "treino_f1": 0.6324,
+      "teste_f1": 0.627,
+      "treino_recall": 0.7937,
+      "teste_recall": 0.7962,
+      "treino_auc": 0.8708,
+      "teste_auc": 0.8709,
+      "gap_auc": -0.0001
+    },
+    {
+      "familia": "LogisticRegression",
+      "hiperparametro": "C=10",
+      "cv_auc_treino": 0.874,
+      "treino_f1": 0.6413,
+      "teste_f1": 0.6348,
+      "treino_recall": 0.7958,
+      "teste_recall": 0.7969,
+      "treino_auc": 0.8748,
+      "teste_auc": 0.8747,
+      "gap_auc": 0.0001
+    },
+    {
+      "familia": "RandomForest",
+      "hiperparametro": "max_depth=2",
+      "cv_auc_treino": 0.871,
+      "treino_f1": 0.6484,
+      "teste_f1": 0.6559,
+      "treino_recall": 0.7332,
+      "teste_recall": 0.7475,
+      "treino_auc": 0.8714,
+      "teste_auc": 0.8743,
+      "gap_auc": -0.0028
+    },
+    {
+      "familia": "RandomForest",
+      "hiperparametro": "max_depth=5",
+      "cv_auc_treino": 0.9001,
+      "treino_f1": 0.7375,
+      "teste_f1": 0.7413,
+      "treino_recall": 0.7718,
+      "teste_recall": 0.7821,
+      "treino_auc": 0.9037,
+      "teste_auc": 0.9038,
+      "gap_auc": -0.0001
+    },
+    {
+      "familia": "RandomForest",
+      "hiperparametro": "max_depth=10",
+      "cv_auc_treino": 0.9257,
+      "treino_f1": 0.8192,
+      "teste_f1": 0.789,
+      "treino_recall": 0.7919,
+      "teste_recall": 0.7701,
+      "treino_auc": 0.9488,
+      "teste_auc": 0.9294,
+      "gap_auc": 0.0194
+    },
+    {
+      "familia": "RandomForest",
+      "hiperparametro": "max_depth=25",
+      "cv_auc_treino": 0.9306,
+      "treino_f1": 0.9996,
+      "teste_f1": 0.8212,
+      "treino_recall": 1.0,
+      "teste_recall": 0.7609,
+      "treino_auc": 1.0,
+      "teste_auc": 0.9357,
+      "gap_auc": 0.0643
+    }
+  ],
+  "escolhidos_por_cv": {
+    "LogisticRegression": "10",
+    "RandomForest": "10"
+  },
+  "financeiro": {
+    "LogisticRegression": {
+      "param": 10,
+      "threshold": 0.4700000000000001,
+      "custo_thr05": 2452.0,
+      "fp_05": 1012,
+      "fn_05": 288,
+      "custo_thr_otimo": 2455.0,
+      "fp": 1115,
+      "fn": 268,
+      "roc_auc_teste": 0.8747370748913206,
+      "report": "                 precision    recall  f1-score   support\n\n  adimplente(0)       0.94      0.78      0.85      5064\ninadimplente(1)       0.51      0.81      0.62      1418\n\n       accuracy                           0.79      6482\n      macro avg       0.72      0.80      0.74      6482\n   weighted avg       0.84      0.79      0.80      6482\n"
+    },
+    "RandomForest": {
+      "param": 10,
+      "threshold": 0.42000000000000004,
+      "custo_thr05": 1888.0,
+      "fp_05": 258,
+      "fn_05": 326,
+      "custo_thr_otimo": 1891.0,
+      "fp": 511,
+      "fn": 276,
+      "roc_auc_teste": 0.9293845547095902,
+      "report": "                 precision    recall  f1-score   support\n\n  adimplente(0)       0.94      0.90      0.92      5064\ninadimplente(1)       0.69      0.81      0.74      1418\n\n       accuracy                           0.88      6482\n      macro avg       0.82      0.85      0.83      6482\n   weighted avg       0.89      0.88      0.88      6482\n"
+    }
+  },
+  "campeao": "RandomForest"
+}
